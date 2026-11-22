@@ -94,6 +94,10 @@ function configDevices(c: RoomConfig): DeviceConfig[] {
   ];
 }
 
+function devicePayload(state: unknown): DeviceConfig[] {
+  return (state as (DeviceConfig & { energy_sensor?: string })[]).map(({ energy_sensor: _retired, ...device }) => device);
+}
+
 /**
  * Every room field the page edits. A poll adopts a field changed elsewhere (dashboard card,
  * room climate entity, a second tab) unless it was changed here too, and a save sends only the
@@ -104,11 +108,7 @@ const ROOM_FIELDS: [string, RoomFieldSync][] = [
     "devices",
     {
       ...plain("_devices", (c) => (c ? configDevices(c) : [])),
-      // Older fork builds stored a per-AC energy_sensor, which the current room API rejects.
-      toPayload: (state) =>
-        (state as (DeviceConfig & { energy_sensor?: string })[]).map(
-          ({ energy_sensor: _legacyEnergySensor, ...device }) => device,
-        ),
+      toPayload: devicePayload,
     },
   ],
   ["temperature_sensor", plain("_selectedTempSensor", (c) => c?.temperature_sensor ?? "")],
