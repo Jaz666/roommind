@@ -52,6 +52,8 @@ test.each([
   ["setback_auto_off", true],
   ["setpoint_mode", "direct"],
   ["setpoint_offset", 0.5],
+  ["setback_offset", 1.0],
+  ["max_boost", 1.5],
   ["coil_dry", "on"],
   ["coil_dry_minutes", 25],
   ["coil_dry_mode", "dry"],

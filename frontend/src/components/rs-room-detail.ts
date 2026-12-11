@@ -95,7 +95,27 @@ function configDevices(c: RoomConfig): DeviceConfig[] {
 }
 
 function devicePayload(state: unknown): DeviceConfig[] {
-  return (state as (DeviceConfig & { energy_sensor?: string })[]).map(({ energy_sensor: _retired, ...device }) => device);
+  return (state as DeviceConfig[]).map((device) => ({
+    entity_id: device.entity_id,
+    type: device.type,
+    role: device.role,
+    heating_system_type: device.heating_system_type,
+    idle_action: device.idle_action,
+    idle_fan_mode: device.idle_fan_mode,
+    setback_auto_off: device.setback_auto_off,
+    setpoint_mode: device.setpoint_mode,
+    setpoint_offset: device.setpoint_offset,
+    setback_offset: device.setback_offset,
+    max_boost: device.max_boost,
+    coil_dry: device.coil_dry,
+    coil_dry_minutes: device.coil_dry_minutes,
+    coil_dry_mode: device.coil_dry_mode,
+    coil_dry_fan_mode: device.coil_dry_fan_mode,
+    valve_opening_entity: device.valve_opening_entity,
+    valve_closing_entity: device.valve_closing_entity,
+    valve_closing_mode: device.valve_closing_mode,
+    valve_thermostat_off: device.valve_thermostat_off,
+  }));
 }
 
 /**

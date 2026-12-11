@@ -169,7 +169,10 @@ export class RsHeatSourceSection extends LitElement {
                 @toggle-changed=${(e: CustomEvent<boolean>) =>
                   this._emit("heat_source_assist_enabled", e.detail)}
               >
-                <rs-info-icon slot="end" .text=${localize("heat_source.assist_hint", l)}></rs-info-icon>
+                <rs-info-icon
+                  slot="end"
+                  .text=${localize("heat_source.assist_hint", l)}
+                ></rs-info-icon>
               </rs-list-row>
               ${
                 this.assistEnabled
